@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI × Analytics — Accomplishments Showcase</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #000; --white: #fff; --orange: #FE5000;
+    --gray-50: #fafafa; --gray-100: #f5f5f5; --gray-200: #e5e5e5;
+    --gray-300: #d4d4d4; --gray-400: #a3a3a3; --gray-500: #737373;
+    --gray-600: #525252; --gray-700: #404040; --gray-800: #262626;
+    --gray-900: #171717;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --serif: 'Lora', Georgia, serif;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body { font-family: var(--sans); color: var(--gray-900); background: var(--white); overflow-x: hidden; }
+
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 48px; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(20px) saturate(1.8);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  nav.scrolled { border-color: var(--gray-200); }
+  .nav-logo { font-weight: 800; font-size: 0.85rem; letter-spacing: -0.02em; }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 0.78rem; font-weight: 500; color: var(--gray-500);
+    text-decoration: none; letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--black); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    padding: 120px 40px 80px; position: relative; overflow: hidden;
+    background: var(--gray-900);
+  }
+  .hero-bg {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+  .hero-bg .orb {
+    position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.35;
+    animation: orbFloat 12s ease-in-out infinite alternate;
+  }
+  .hero-bg .orb-1 { width: 600px; height: 600px; background: var(--orange); top: -20%; right: -10%; animation-delay: 0s; }
+  .hero-bg .orb-2 { width: 500px; height: 500px; background: #ff8a50; bottom: -15%; left: -5%; animation-delay: -4s; }
+  .hero-bg .orb-3 { width: 350px; height: 350px; background: #ff6b20; top: 30%; left: 40%; animation-delay: -8s; opacity: 0.2; }
+  @keyframes orbFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, -30px) scale(1.15); }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-badge {
+    display: inline-block; font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--orange); border: 1px solid rgba(254,80,0,0.3);
+    padding: 8px 20px; border-radius: 100px; margin-bottom: 40px;
+    backdrop-filter: blur(10px); background: rgba(254,80,0,0.08);
+  }
+  .hero h1 {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1;
+    color: var(--white); margin-bottom: 28px;
+  }
+  .hero h1 em { font-style: italic; color: var(--orange); }
+  .hero-sub {
+    font-size: 1.1rem; font-weight: 300; color: var(--gray-400);
+    line-height: 1.6; max-width: 600px; margin: 0 auto 48px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--orange); color: var(--white);
+    padding: 14px 36px; border-radius: 100px; font-size: 0.85rem;
+    font-weight: 600; text-decoration: none; border: none; cursor: pointer;
+    transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(254,80,0,0.35); }
+  .hero-cta svg { width: 16px; height: 16px; transition: transform 0.3s; }
+  .hero-cta:hover svg { transform: translateY(3px); }
+
+  .hero-scroll-hint {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .hero-scroll-hint span { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-500); }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--orange), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+  /* ── COUNTER SECTION ── */
+  .counters {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    border-bottom: 1px solid var(--gray-200); position: relative; z-index: 2;
+    background: var(--white);
+  }
+  .counter-item {
+    text-align: center; padding: 52px 20px;
+    border-right: 1px solid var(--gray-200);
+    cursor: default; transition: background 0.3s;
+  }
+  .counter-item:last-child { border-right: none; }
+  .counter-item:hover { background: var(--gray-50); }
+  .counter-num {
+    font-size: 3rem; font-weight: 800; line-height: 1;
+    letter-spacing: -0.04em; color: var(--black);
+    font-variant-numeric: tabular-nums;
+  }
+  .counter-num.accent { color: var(--orange); }
+  .counter-label {
+    margin-top: 12px; font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400);
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .sect { padding: 100px 48px; }
+  .sect-dark { background: var(--gray-900); color: var(--white); }
+  .sect-light { background: var(--gray-50); }
+  .sect-inner { max-width: 1200px; margin: 0 auto; }
+  .sect-label {
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--orange); margin-bottom: 12px;
+  }
+  .sect-title {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.2; margin-bottom: 20px;
+  }
+  .sect-desc {
+    font-size: 1rem; color: var(--gray-500); max-width: 600px;
+    line-height: 1.7; margin-bottom: 56px;
+  }
+  .sect-dark .sect-desc { color: var(--gray-400); }
+
+  /* ── FILTER PILLS ── */
+  .filters {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px;
+  }
+  .filter-pill {
+    padding: 8px 20px; border-radius: 100px; border: 1px solid var(--gray-200);
+    background: var(--white); font-size: 0.75rem; font-weight: 600;
+    cursor: pointer; transition: all 0.25s var(--ease-out-expo);
+    color: var(--gray-500);
+  }
+  .filter-pill:hover { border-color: var(--gray-400); color: var(--black); }
+  .filter-pill.active {
+    background: var(--black); color: var(--white);
+    border-color: var(--black);
+  }
+
+  /* ── PROJECT CARDS ── */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 24px;
+  }
+  .project-card {
+    border: 1px solid var(--gray-200); border-radius: 16px;
+    overflow: hidden; background: var(--white); cursor: pointer;
+    transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+    position: relative;
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  }
+  .card-visual {
+    height: 200px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-visual .card-icon {
+    font-size: 3rem; position: relative; z-index: 2;
+    transition: transform 0.4s var(--ease-out-expo);
+  }
+  .project-card:hover .card-icon { transform: scale(1.15) rotate(-3deg); }
+  .card-visual .card-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s var(--ease-out-expo);
+  }
+  .project-card:hover .card-bg { transform: scale(1.05); }
+
+  .card-body { padding: 28px; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .card-tag {
+    font-size: 0.58rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 4px;
+    background: var(--gray-100); color: var(--gray-600);
+  }
+  .card-tag.highlight { background: var(--orange); color: var(--white); }
+  .card-body h3 {
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 10px;
+    letter-spacing: -0.01em; line-height: 1.3;
+  }
+  .card-body p {
+    font-size: 0.85rem; color: var(--gray-500); line-height: 1.6;
+  }
+  .card-expand {
+    display: flex; align-items: center; gap: 6px; margin-top: 18px;
+    font-size: 0.75rem; font-weight: 600; color: var(--orange);
+    transition: gap 0.2s;
+  }
+  .project-card:hover .card-expand { gap: 10px; }
+
+  /* ── DETAIL MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.35s var(--ease-out-expo);
+    padding: 40px;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: auto; }
+  .modal {
+    background: var(--white); border-radius: 20px;
+    max-width: 720px; width: 100%; max-height: 85vh;
+    overflow-y: auto; position: relative;
+    transform: translateY(30px) scale(0.96);
+    transition: transform 0.4s var(--ease-out-expo);
+  }
+  .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+  .modal-header {
+    height: 200px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-header .card-icon { font-size: 4rem; position: relative; z-index: 2; }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px; z-index: 3;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(0,0,0,0.5); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 1.2rem; transition: background 0.2s;
+  }
+  .modal-close:hover { background: rgba(0,0,0,0.8); }
+  .modal-body { padding: 36px 40px 44px; }
+  .modal-body h2 {
+    font-size: 1.5rem; font-weight: 800; margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .modal-body .modal-cat {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--orange); margin-bottom: 24px;
+  }
+  .modal-body ul { list-style: none; padding: 0; }
+  .modal-body li {
+    padding: 12px 0; border-bottom: 1px solid var(--gray-100);
+    font-size: 0.9rem; line-height: 1.6; color: var(--gray-700);
+    padding-left: 22px; position: relative;
+  }
+  .modal-body li:last-child { border-bottom: none; }
+  .modal-body li::before {
+    content: ''; position: absolute; left: 0; top: 19px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--orange);
+  }
+  .modal-body li strong { color: var(--black); }
+  .modal-tech {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--gray-200);
+  }
+  .modal-tech span {
+    font-size: 0.68rem; font-weight: 600; padding: 5px 12px;
+    background: var(--gray-100); border-radius: 6px; color: var(--gray-600);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 48px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 19px; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--orange), var(--gray-700));
+  }
+  .tl-item { position: relative; margin-bottom: 48px; }
+  .tl-dot {
+    position: absolute; left: -48px; top: 4px;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--gray-800); border: 2px solid var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+  }
+  .tl-date {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--orange); margin-bottom: 8px;
+  }
+  .tl-title {
+    font-size: 1.15rem; font-weight: 700; color: var(--white); margin-bottom: 6px;
+  }
+  .tl-desc { font-size: 0.88rem; color: var(--gray-400); line-height: 1.6; }
+
+  /* ── IMPACT CARDS ── */
+  .impact-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .impact-card {
+    border: 1px solid var(--gray-200); border-radius: 16px;
+    padding: 36px 32px; background: var(--white);
+    transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s;
+    cursor: default;
+  }
+  .impact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.06);
+  }
+  .impact-card .ic-num {
+    font-size: 2.5rem; font-weight: 800; color: var(--orange);
+    letter-spacing: -0.04em; line-height: 1;
+  }
+  .impact-card .ic-title {
+    font-size: 0.95rem; font-weight: 700; margin-top: 12px; margin-bottom: 8px;
+  }
+  .impact-card .ic-desc {
+    font-size: 0.82rem; color: var(--gray-500); line-height: 1.6;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    text-align: center; padding: 100px 40px 120px;
+    background: var(--black); color: var(--white);
+  }
+  .closing h2 {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(1.6rem, 3.5vw, 2.8rem); line-height: 1.25;
+    max-width: 700px; margin: 0 auto 24px;
+  }
+  .closing p {
+    font-size: 0.9rem; color: var(--gray-400); max-width: 550px;
+    margin: 0 auto; line-height: 1.7;
+  }
+  .closing-bar {
+    width: 60px; height: 3px; background: var(--orange);
+    margin: 40px auto 0; border-radius: 2px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 28px; background: var(--gray-900);
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gray-500);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .sect { padding: 72px 24px; }
+    .counters { grid-template-columns: repeat(3, 1fr); }
+    .counter-item:nth-child(3) { border-right: none; }
+    .counter-item:nth-child(4), .counter-item:nth-child(5) { border-top: 1px solid var(--gray-200); }
+    .projects-grid { grid-template-columns: 1fr; }
+    .impact-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .counters { grid-template-columns: repeat(2, 1fr); }
+    .counter-item:nth-child(2n) { border-right: none; }
+    .counter-item { border-bottom: 1px solid var(--gray-200); }
+    .impact-grid { grid-template-columns: 1fr; }
+    .modal-body { padding: 24px; }
+  }
+
+  @media print {
+    nav, .hero-scroll-hint, .filters { display: none; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .project-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">AI <span>&times;</span> Analytics</div>
+  <div class="nav-links">
+    <a href="#highlights">Highlights</a>
+    <a href="#projects">Projects</a>
+    <a href="#journey">Journey</a>
+    <a href="#impact">Impact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">Performance Review &mdash; Feb&ndash;Apr 2026</div>
+    <h1>Turning AI into an <em>Analytics Multiplier</em></h1>
+    <p class="hero-sub">30+ projects built in ~2 months using AI-assisted development in Cursor &mdash; from raw data pipelines to interactive dashboards, competitive command centers, and reusable document engines.</p>
+    <a href="#highlights" class="hero-cta">
+      Explore the Work
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
+    </a>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- COUNTERS -->
+<section class="counters" id="highlights">
+  <div class="counter-item reveal">
+    <div class="counter-num accent" data-target="30" data-suffix="+">0</div>
+    <div class="counter-label">Projects Built</div>
+  </div>
+  <div class="counter-item reveal reveal-delay-1">
+    <div class="counter-num" data-target="10" data-suffix="+">0</div>
+    <div class="counter-label">Dashboards &amp; Pipelines</div>
+  </div>
+  <div class="counter-item reveal reveal-delay-2">
+    <div class="counter-num" data-target="6">0</div>
+    <div class="counter-label">Data Sources Integrated</div>
+  </div>
+  <div class="counter-item reveal reveal-delay-3">
+    <div class="counter-num" data-target="2">0</div>
+    <div class="counter-label">Reusable Engines</div>
+  </div>
+  <div class="counter-item reveal reveal-delay-4">
+    <div class="counter-num accent" data-target="1">0</div>
+    <div class="counter-label">Training Course</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sect sect-light" id="projects">
+  <div class="sect-inner">
+    <div class="reveal">
+      <div class="sect-label">02 &mdash; The Work</div>
+      <div class="sect-title">Every project, at a glance</div>
+      <p class="sect-desc">Click any card to explore the details. Filter by category to find what you're looking for.</p>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter-pill active" data-filter="all">All</button>
+      <button class="filter-pill" data-filter="analytics">Analytics &amp; Pipelines</button>
+      <button class="filter-pill" data-filter="competitive">Competitive Intel</button>
+      <button class="filter-pill" data-filter="automation">Presentation Automation</button>
+      <button class="filter-pill" data-filter="research">Research</button>
+      <button class="filter-pill" data-filter="tooling">Tooling &amp; Enablement</button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+</section>
+
+<!-- JOURNEY TIMELINE -->
+<section class="sect sect-dark" id="journey">
+  <div class="sect-inner">
+    <div class="reveal">
+      <div class="sect-label">03 &mdash; The Journey</div>
+      <div class="sect-title">From first experiment to full analytics suite</div>
+      <p class="sect-desc">A two-month sprint of learning, building, and iterating &mdash; each step compounding on the last.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot">1</div>
+        <div class="tl-date">Mid February</div>
+        <div class="tl-title">First Demos &amp; Proof of Concept</div>
+        <div class="tl-desc">Started with basic analytics demos, math sites, and research experiments to understand what AI-assisted development could do.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot">2</div>
+        <div class="tl-date">Late February</div>
+        <div class="tl-title">Bookings Pipeline &mdash; 3 Iterations</div>
+        <div class="tl-desc">Built the bookings analytics pipeline through three progressively refined passes, establishing reusable Cursor rules for analytics quality standards.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot">3</div>
+        <div class="tl-date">Early March</div>
+        <div class="tl-title">Dashboards &amp; Market Share</div>
+        <div class="tl-desc">Expanded into full Flask web dashboards, POS analytics, market share pipelines, Nike stock analysis, and methodology visualizations.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot">4</div>
+        <div class="tl-date">Mid March</div>
+        <div class="tl-title">Competitive Intelligence &amp; Strategy</div>
+        <div class="tl-desc">Built the Competitive Landscape Command Center and DSG Projections 2030 &mdash; multi-source intelligence tools combining FPNS, POS, market, and shelf data.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot">5</div>
+        <div class="tl-date">Late March &ndash; Early April</div>
+        <div class="tl-title">Engines, Automation &amp; Enablement</div>
+        <div class="tl-desc">Created the Nike Deck Builder, White Paper Builder, Copilot automation, Databricks integration, and the Cursor &times; Analytics 101 training course.</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot">6</div>
+        <div class="tl-date">April</div>
+        <div class="tl-title">Knowledge Graphs &amp; Advanced Tools</div>
+        <div class="tl-desc">Ran a knowledge graph pipeline across the entire workspace (1,895 nodes, 3,225 edges), built the NMO React dashboard, and continued iterating on the deck builder.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="sect" id="impact">
+  <div class="sect-inner">
+    <div class="reveal">
+      <div class="sect-label">04 &mdash; Impact</div>
+      <div class="sect-title">What this means for the team</div>
+      <p class="sect-desc">AI didn't replace the analytics &mdash; it removed the friction, letting one person do the work of many.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card reveal">
+        <div class="ic-num">10+</div>
+        <div class="ic-title">Dashboards &amp; Pipelines</div>
+        <div class="ic-desc">Bookings, POS, market share, sell-through, brand tracking, and competitive intelligence &mdash; each would traditionally require weeks of analyst time.</div>
+      </div>
+      <div class="impact-card reveal reveal-delay-1">
+        <div class="ic-num">2</div>
+        <div class="ic-title">Reusable Engines</div>
+        <div class="ic-desc">The Deck Builder and White Paper Builder automate Nike VC 2.0&ndash;compliant deliverables, turning hours of formatting into minutes.</div>
+      </div>
+      <div class="impact-card reveal reveal-delay-2">
+        <div class="ic-num">1</div>
+        <div class="ic-title">Training Course</div>
+        <div class="ic-desc">Cursor &times; Analytics 101 enables the team to adopt AI-assisted workflows, multiplying the impact beyond one person.</div>
+      </div>
+      <div class="impact-card reveal reveal-delay-3">
+        <div class="ic-num">4+</div>
+        <div class="ic-title">Infrastructure Investments</div>
+        <div class="ic-desc">Databricks CLI, knowledge graphs, Copilot automation, and prototype apps extend the toolkit beyond manual processes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="reveal">
+    <h2>AI-assisted development let one analyst produce the output of a much larger team.</h2>
+    <p>All 30+ projects were built in approximately two months, demonstrating how AI can dramatically accelerate analytics, automate repetitive reporting, and unlock time for higher-value strategic work.</p>
+    <div class="closing-bar"></div>
+  </div>
+</section>
+
+<footer>AI &times; Analytics &ensp;&bull;&ensp; Built with Cursor &ensp;&bull;&ensp; February &ndash; April 2026</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-header" id="modalHeader">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <span class="card-icon" id="modalIcon"></span>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const PROJECTS = [
+  {
+    id: 'bookings', cat: 'analytics', icon: '&#x1F4CA;',
+    bg: 'linear-gradient(135deg, #1a1a2e, #16213e)',
+    tags: [{ text: '3 Iterations', hl: true }, { text: 'Flask Dashboard' }],
+    title: 'Bookings Analytics Pipeline',
+    desc: 'End-to-end bookings analytics across Foot Locker family retailers with a full Flask web dashboard.',
+    category: 'Analytics & Pipelines',
+    details: [
+      'Built an end-to-end <strong>bookings analytics pipeline</strong> across Foot Locker, Kids Foot Locker, Champs, and Canada rollups using Python + Pandas',
+      'Produced <strong>HTML reports and CSVs</strong> for gross futures by season, franchise concentration (top 1/3/5/10 share), and confirmed futures breakdowns',
+      'Iterated through <strong>3 progressively refined passes</strong> with improved validation rules and reusable Cursor rules for analytics quality standards',
+      'Culminated in a <strong>full Flask web dashboard</strong> with KPIs, time series, concentration analysis, POS integration, dark/light theme, PDF-style report export, and RSS sneaker news feed'
+    ],
+    tech: ['Python', 'Pandas', 'Flask', 'Chart.js', 'HTML/CSS', 'RSS']
+  },
+  {
+    id: 'pos', cat: 'analytics', icon: '&#x1F6D2;',
+    bg: 'linear-gradient(135deg, #0f3443, #34e89e20)',
+    tags: [{ text: 'Sell-Through' }, { text: 'Elasticity' }],
+    title: 'POS Analytics Suite',
+    desc: 'Point-of-Sale analytics with sell-through, velocity, store counts, and price elasticity modeling.',
+    category: 'Analytics & Pipelines',
+    details: [
+      'Built <strong>Point-of-Sale analytics</strong> for Nike/Jordan at Foot Locker family: sell-through vs bookings, velocity ($ per franchise in assortment), and store/franchise counts',
+      'Implemented <strong>price elasticity modeling</strong> using YoY arc and log-log regression with automated validation reports',
+      'Produced HTML charts (sell-through, velocity, store count) and CSVs for metrics by retailer, season, and year'
+    ],
+    tech: ['Python', 'Pandas', 'Regression', 'Chart.js', 'HTML']
+  },
+  {
+    id: 'marketshare', cat: 'analytics', icon: '&#x1F3AF;',
+    bg: 'linear-gradient(135deg, #2d1b69, #6c63ff20)',
+    tags: [{ text: 'US Footwear' }, { text: 'Gender Splits' }],
+    title: 'Market Share Analytics',
+    desc: 'Full US footwear retail market share pipeline with brand rankings, gender splits, and sport growth.',
+    category: 'Analytics & Pipelines',
+    details: [
+      'Created a full <strong>US footwear retail market share pipeline</strong>: top brands + "All Other" by field of play, gender splits (men/women/kids per sport), and sport growth charts',
+      'Built an orchestrator script that runs build scripts then <strong>auto-serves the output</strong> for immediate stakeholder review',
+      'Produced HTML chart pages, tables, and extensive CSVs for downstream analysis'
+    ],
+    tech: ['Python', 'Pandas', 'Chart.js', 'HTML', 'CSV']
+  },
+  {
+    id: 'sellthrough', cat: 'analytics', icon: '&#x1F4C9;',
+    bg: 'linear-gradient(135deg, #1a0a2e, #5b247a20)',
+    tags: [{ text: 'SU26 Carryover' }],
+    title: 'Summer Carryover Sell-Through',
+    desc: 'Automated SU26 carryover performance reporting with AWST%, segment analysis, and goal tracking.',
+    category: 'Analytics & Pipelines',
+    details: [
+      'Automated <strong>SU26 carryover performance reporting</strong>: computed AWST% from daily run rate and inventory, filtered by total position, split SP26-only vs SU26 carryover segments',
+      'Produced <strong>top/bottom 5 products per segment vs goals</strong> (7.6% / 5.0%) with SVG bar charts embedded in HTML'
+    ],
+    tech: ['Python', 'Pandas', 'SVG Charts', 'YAML', 'Excel']
+  },
+  {
+    id: 'brandtracker', cat: 'analytics', icon: '&#x1F3F7;',
+    bg: 'linear-gradient(135deg, #1b2838, #00b4d820)',
+    tags: [{ text: 'Foot Locker' }, { text: 'Excel Pipeline' }],
+    title: 'Brand Tracker Pipeline',
+    desc: 'Brand Product Tracker for Foot Locker with Excel ingestion, CLI pipeline, and Flask web UI.',
+    category: 'Analytics & Pipelines',
+    details: [
+      'Built a <strong>Brand Product Tracker pipeline</strong> for Foot Locker: ingests Excel raw data, normalizes marketing priority, builds starting points, generates input templates, and merges results',
+      'Created both a <strong>CLI pipeline</strong> and a <strong>Flask web UI</strong> for upload and processing, outputting per-season Excel files'
+    ],
+    tech: ['Python', 'Flask', 'openpyxl', 'Excel', 'HTML']
+  },
+  {
+    id: 'dsg2030', cat: 'competitive', icon: '&#x1F680;',
+    bg: 'linear-gradient(135deg, #0c0c0c, #FE500030)',
+    tags: [{ text: 'Long-Range', hl: true }, { text: '2030 Planning' }],
+    title: 'DSG Projections 2030',
+    desc: 'Nike wholesale plan vs DSG through 2030 with editable slide decks and stress testing.',
+    category: 'Competitive Intelligence',
+    details: [
+      'Built a <strong>Nike FPNS wholesale plan vs DSG through 2030</strong>: share of business, growth projections, market absorption, and sell-through stress tests',
+      'Created <strong>multi-page HTML dashboards</strong> and <strong>Nike VC 2.0-style editable HTML slide decks</strong> (10+ iterations with interact.js editing capabilities)',
+      'Includes per-sport category pages (Running, Basketball, Sportswear) and full methodology documentation'
+    ],
+    tech: ['Python', 'Chart.js', 'interact.js', 'html2canvas', 'jsPDF']
+  },
+  {
+    id: 'competitive', cat: 'competitive', icon: '&#x1F3DB;',
+    bg: 'linear-gradient(135deg, #0d1117, #ff6b3520)',
+    tags: [{ text: 'Command Center', hl: true }, { text: 'Multi-Source' }],
+    title: 'Competitive Landscape Command Center',
+    desc: '12-page competitive intelligence suite combining 6+ data sources into an interactive command center.',
+    category: 'Competitive Intelligence',
+    details: [
+      'Built a <strong>multi-page competitive command center</strong> for running footwear at DSG combining FPNS, bookings, POS, market forecast, Yipit product revenue, shelf scrape, and sell-through data',
+      'Includes <strong>War Room, Gameboard, Strategy, Intelligence, Simulator, and Conquest Matrix</strong> views',
+      'All 12 pages generated as standalone HTML dashboards from Python builders with shared navigation'
+    ],
+    tech: ['Python', 'Chart.js', 'Material Icons', 'CSS Grid', 'Multi-CSV']
+  },
+  {
+    id: 'stock', cat: 'competitive', icon: '&#x1F4C8;',
+    bg: 'linear-gradient(135deg, #0a1628, #00ff8820)',
+    tags: [{ text: 'NKE Analysis' }, { text: 'Sentiment' }],
+    title: 'Nike Stock Analysis Dashboard',
+    desc: 'Full NKE stock analysis app with technical indicators, valuation, financials, and sentiment.',
+    category: 'Competitive Intelligence',
+    details: [
+      'Built a <strong>full NKE stock analysis web app</strong>: Yahoo Finance data, technical indicators (RSI, Bollinger, MACD), valuation models, financial statements, dividends, earnings estimates, and benchmarks',
+      'Integrated <strong>sentiment analysis</strong> (VADER and FinBERT) with CSV/PNG exports and print/PDF capabilities'
+    ],
+    tech: ['Python', 'Flask', 'yfinance', 'VADER', 'FinBERT', 'FRED API']
+  },
+  {
+    id: 'nmo', cat: 'competitive', icon: '&#x1F30D;',
+    bg: 'linear-gradient(135deg, #1a0533, #9333ea20)',
+    tags: [{ text: 'React SPA' }, { text: 'New Market' }],
+    title: 'NMO Dashboard',
+    desc: 'React SPA for new market opportunity analysis with KPIs, whitespace, and impact calculator.',
+    category: 'Competitive Intelligence',
+    details: [
+      'Built a <strong>React SPA</strong> (Vite) with market trends, KPI dashboard, competitive deep dive, whitespace opportunities, and impact calculator',
+      'Produced a <strong>production-ready static build</strong> alongside a reference PowerPoint'
+    ],
+    tech: ['React', 'Vite', 'JavaScript', 'Chart.js', 'CSS']
+  },
+  {
+    id: 'deckbuilder', cat: 'automation', icon: '&#x1F3AC;',
+    bg: 'linear-gradient(135deg, #000, #FE500040)',
+    tags: [{ text: 'Reusable Engine', hl: true }, { text: 'VC 2.0' }],
+    title: 'Nike Deck Builder Engine',
+    desc: 'Python-to-HTML slide deck engine following the Nike Global Strategy VC 2.0 design system.',
+    category: 'Presentation Automation',
+    details: [
+      'Built a <strong>Python-to-HTML slide deck engine</strong> following the Nike Global Strategy VC 2.0 design system: keyboard/swipe navigation, edit mode (drag/resize), Chart.js charts, and PDF export',
+      'Supports <strong>HTML translation</strong> and <strong>report generation</strong> pipelines, outputting self-contained interactive HTML decks',
+      'Reusable across multiple projects &mdash; powers DSG Projections, brand decks, and brochure-style reports'
+    ],
+    tech: ['Python', 'Chart.js', 'interact.js', 'html2canvas', 'jsPDF', 'Nike VC 2.0']
+  },
+  {
+    id: 'whitepaper', cat: 'automation', icon: '&#x1F4D1;',
+    bg: 'linear-gradient(135deg, #1a1a1a, #ffffff15)',
+    tags: [{ text: 'Reusable Engine', hl: true }, { text: 'A4 Pages' }],
+    title: 'White Paper Builder Engine',
+    desc: 'White paper generation engine converting structured data into editable portrait A4 HTML documents.',
+    category: 'Presentation Automation',
+    details: [
+      'Built a <strong>white paper generation engine</strong>: converts structured page objects or input HTML into portrait A4-style multi-page HTML with an edit layer (select, drag, resize, inline text, export)',
+      'Includes <strong>PNG page capture</strong> for quality control and sharing'
+    ],
+    tech: ['Python', 'HTML/CSS', 'interact.js', 'Playwright', 'PDF Export']
+  },
+  {
+    id: 'aesthetic', cat: 'automation', icon: '&#x1F3A8;',
+    bg: 'linear-gradient(135deg, #1c1c2e, #e040fb20)',
+    tags: [{ text: 'Dashboard + PDF' }],
+    title: 'Aesthetic &mdash; PDF Export Pipeline',
+    desc: 'Brand diversification dashboard with Playwright-based PDF export for desktop and mobile.',
+    category: 'Presentation Automation',
+    details: [
+      'Built a polished <strong>brand diversification dashboard</strong> with Chart.js, dark/light theme, and flip cards',
+      'Created a <strong>Playwright-based PDF export pipeline</strong> generating both desktop and mobile-optimized PDFs'
+    ],
+    tech: ['Chart.js', 'Playwright', 'PDF', 'CSS Themes', 'HTML']
+  },
+  {
+    id: 'research', cat: 'research', icon: '&#x1F4DA;',
+    bg: 'linear-gradient(135deg, #1a1a2e, #4a90d920)',
+    tags: [{ text: 'Executive Materials' }],
+    title: 'AI &times; Shopping Executive Readout',
+    desc: 'Synthesized Business of Fashion articles into Nike-facing executive materials and PDFs.',
+    category: 'Research & Executive Comms',
+    details: [
+      'Synthesized <strong>Business of Fashion articles</strong> and AI/shopping research into Nike-facing executive materials: executive summary, validation notes, and article-style readout',
+      'Produced <strong>Markdown briefs, HTML readout, and PDF</strong> from curated source library'
+    ],
+    tech: ['Python', 'Markdown', 'HTML', 'PDF', 'python-docx']
+  },
+  {
+    id: 'databricks', cat: 'tooling', icon: '&#x1F527;',
+    bg: 'linear-gradient(135deg, #0d1117, #58a6ff20)',
+    tags: [{ text: 'Infrastructure' }],
+    title: 'Databricks CLI Integration',
+    desc: 'Installed and configured Databricks unified CLI for Nike workspace connectivity.',
+    category: 'Tooling & Enablement',
+    details: [
+      'Installed and configured the <strong>Databricks unified CLI</strong> (v0.295.0) for workspace connectivity to the Nike Databricks environment',
+      'Set up <strong>configuration files, PATH integration, and SQL CLI</strong> tooling for local query execution'
+    ],
+    tech: ['Databricks CLI', 'SQL', 'Shell', 'Python venv']
+  },
+  {
+    id: 'copilot', cat: 'tooling', icon: '&#x1F916;',
+    bg: 'linear-gradient(135deg, #1a0a2e, #a855f720)',
+    tags: [{ text: 'AI Tooling' }],
+    title: 'Microsoft Copilot Automation',
+    desc: 'Playwright-based tool that automates Copilot prompt batches and captures responses.',
+    category: 'Tooling & Enablement',
+    details: [
+      'Built a <strong>Playwright-based automation tool</strong> that drives Microsoft Copilot in the browser, sends prompt batches, and captures responses to JSONL/CSV with optional Markdown reports'
+    ],
+    tech: ['Python', 'Playwright', 'JSONL', 'CSV', 'Markdown']
+  },
+  {
+    id: 'graphify', cat: 'tooling', icon: '&#x1F578;',
+    bg: 'linear-gradient(135deg, #0a0a1a, #06b6d420)',
+    tags: [{ text: 'Knowledge Graph' }],
+    title: 'Knowledge Graph Pipeline',
+    desc: '1,895 nodes and 3,225 edges extracted from ~344 files into an Obsidian-navigable vault.',
+    category: 'Tooling & Enablement',
+    details: [
+      'Ran a <strong>knowledge graph pipeline</strong> across ~344 files / ~915k words from the workspace',
+      'Produced <strong>~1,895 nodes, 3,225 edges, and 158 communities</strong> with an Obsidian-navigable vault, interactive graph HTML, and audit reports'
+    ],
+    tech: ['Python', 'Obsidian', 'JSON', 'HTML', 'Community Detection']
+  },
+  {
+    id: 'course', cat: 'tooling', icon: '&#x1F393;',
+    bg: 'linear-gradient(135deg, #1b2838, #FE500025)',
+    tags: [{ text: 'Team Enablement', hl: true }],
+    title: 'Cursor &times; Analytics 101 Course',
+    desc: 'Interactive course site teaching Cursor for analytics with tutorials and live project demos.',
+    category: 'Tooling & Enablement',
+    details: [
+      'Created a <strong>static course site</strong> teaching Cursor for analytics: mental models, agent management, hands-on bookings walkthroughs, and aesthetics',
+      'Includes <strong>showcase pages</strong> linking to live project demos for interactive learning',
+      'Designed to <strong>enable the broader team</strong> to adopt AI-assisted analytics workflows'
+    ],
+    tech: ['HTML', 'CSS', 'JavaScript', 'Flask Links', 'Tutorials']
+  },
+  {
+    id: 'websites', cat: 'tooling', icon: '&#x2728;',
+    bg: 'linear-gradient(135deg, #0a0a0a, #f97316, #0a0a0a)',
+    tags: [{ text: 'React' }, { text: 'Three.js' }],
+    title: 'UI &amp; Landing Page Experiments',
+    desc: 'High-end marketing landing pages with 3D scenes, scroll animations, and a reusable UI skill pack.',
+    category: 'Tooling & Enablement',
+    details: [
+      'Built multiple <strong>high-end marketing landing pages</strong> using React, Vite, Three.js (3D phone scenes, GSAP scroll animations, Magic UI patterns)',
+      'Developed a <strong>reusable UI/UX skill pack</strong> for extending design capabilities'
+    ],
+    tech: ['React', 'Vite', 'Three.js', 'GSAP', 'TypeScript']
+  }
+];
+
+/* ── RENDER CARDS ── */
+const grid = document.getElementById('projectsGrid');
+function renderCards(filter) {
+  grid.innerHTML = '';
+  const items = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.cat === filter);
+  items.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'project-card reveal';
+    card.style.transitionDelay = `${Math.min(i * 0.06, 0.4)}s`;
+    card.dataset.id = p.id;
+    card.innerHTML = `
+      <div class="card-visual">
+        <div class="card-bg" style="background:${p.bg}"></div>
+        <span class="card-icon">${p.icon}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-tags">${p.tags.map(t => `<span class="card-tag${t.hl ? ' highlight' : ''}">${t.text}</span>`).join('')}</div>
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+        <div class="card-expand">View details &rarr;</div>
+      </div>`;
+    card.addEventListener('click', () => openModal(p));
+    grid.appendChild(card);
+  });
+  requestAnimationFrame(() => {
+    grid.querySelectorAll('.reveal').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
+    });
+  });
+}
+renderCards('all');
+
+/* ── FILTERS ── */
+document.querySelectorAll('.filter-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCards(btn.dataset.filter);
+  });
+});
+
+/* ── MODAL ── */
+const overlay = document.getElementById('modalOverlay');
+const modal = document.getElementById('modal');
+function openModal(p) {
+  document.getElementById('modalHeader').style.background = p.bg;
+  document.getElementById('modalIcon').innerHTML = p.icon;
+  document.getElementById('modalBody').innerHTML = `
+    <h2>${p.title}</h2>
+    <div class="modal-cat">${p.category}</div>
+    <ul>${p.details.map(d => `<li>${d}</li>`).join('')}</ul>
+    <div class="modal-tech">${p.tech.map(t => `<span>${t}</span>`).join('')}</div>`;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('modalClose').addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ── SCROLL REVEALS ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ── COUNTER ANIMATION ── */
+function animateCounters() {
+  document.querySelectorAll('.counter-num[data-target]').forEach(el => {
+    const target = +el.dataset.target;
+    const suffix = el.dataset.suffix || '';
+    const duration = 1600;
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - t, 4);
+      el.textContent = Math.round(ease * target) + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { animateCounters(); counterObs.disconnect(); }
+  });
+}, { threshold: 0.3 });
+counterObs.observe(document.querySelector('.counters'));
+</script>
+
+</body>
+</html>
